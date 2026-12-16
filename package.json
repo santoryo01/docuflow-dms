@@ -1,0 +1,11 @@
+{
+  "name": "docuflow-dms",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/smoke.mjs",
+    "db:init": "node scripts/init-db.mjs",
+    "db:check": "node scripts/check-db.mjs",
+    "db:export-public": "node scripts/export-public-db.mjs"
+  }
+}

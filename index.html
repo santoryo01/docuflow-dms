@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172554">
+  <meta name="description" content="DocuFlow document management system">
+  <title>DocuFlow · Document Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+  <main id="auth-view" class="auth-view" aria-label="Authentication">
+    <section class="auth-showcase">
+      <div class="showcase-orbit orbit-one"></div>
+      <div class="showcase-orbit orbit-two"></div>
+      <div class="auth-brand brand-on-dark"><span class="brand-mark">D</span><span><b>docu</b>flow</span></div>
+      <div class="auth-showcase-copy">
+        <span class="eyebrow eyebrow-light">THE DOCUMENT OPERATING LAYER</span>
+        <h1>Keep every decision attached to the document.</h1>
+        <p>Move from upload to approval with one calm, accountable workspace for your team.</p>
+        <div class="showcase-points">
+          <span><i data-lucide="shield-check"></i> Permission-aware by design</span>
+          <span><i data-lucide="git-branch"></i> Version history that stays visible</span>
+          <span><i data-lucide="search"></i> Find the right record in seconds</span>
+        </div>
+      </div>
+      <div class="showcase-footer"><span class="status-dot"></span> Trusted workspace · Local storage</div>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-panel-inner">
+        <div class="auth-mobile-brand auth-brand"><span class="brand-mark">D</span><span><b>docu</b>flow</span></div>
+        <div class="auth-heading">
+          <span class="eyebrow">WELCOME BACK</span>
+          <h2 id="auth-title">Sign in to your workspace</h2>
+          <p id="auth-subtitle">Your documents, approvals, and activity in one place.</p>
+        </div>
+
+        <form id="login-form" class="auth-form">
+          <label class="field-label" for="login-email">Work email or username</label>
+          <div class="input-with-icon"><i data-lucide="mail"></i><input id="login-email" name="email" type="text" placeholder="you@company.com" autocomplete="username" required></div>
+          <label class="field-label" for="login-password">Password</label>
+          <div class="input-with-icon"><i data-lucide="lock-keyhole"></i><input id="login-password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required><button class="input-action" type="button" data-toggle-password="login-password" aria-label="Show password"><i data-lucide="eye"></i></button></div>
+          <div class="auth-row"><label class="checkbox-label"><input type="checkbox" id="remember-me"><span>Remember me</span></label><button type="button" class="link-button" id="forgot-password">Forgot password?</button></div>
+          <button class="primary-button full-width" type="submit"><span>Sign in</span><i data-lucide="arrow-right"></i></button>
+          <p class="auth-switch">New to DocuFlow? <button type="button" class="link-button" id="show-register">Create an account</button></p>
+        </form>
+
+        <form id="register-form" class="auth-form hidden">
+          <label class="field-label" for="register-name">Full name</label>
+          <div class="input-with-icon"><i data-lucide="user-round"></i><input id="register-name" name="fullName" type="text" placeholder="Alex Morgan" required></div>
+          <label class="field-label" for="register-email">Work email</label>
+          <div class="input-with-icon"><i data-lucide="mail"></i><input id="register-email" name="email" type="email" placeholder="alex@company.com" required></div>
+          <label class="field-label" for="register-password">Create password</label>
+          <div class="input-with-icon"><i data-lucide="lock-keyhole"></i><input id="register-password" name="password" type="password" placeholder="At least 8 characters" minlength="8" required><button class="input-action" type="button" data-toggle-password="register-password" aria-label="Show password"><i data-lucide="eye"></i></button></div>
+          <label class="checkbox-label terms-label"><input type="checkbox" id="accept-terms" required><span>I agree to the workspace terms.</span></label>
+          <button class="primary-button full-width" type="submit"><span>Create account</span><i data-lucide="arrow-right"></i></button>
+          <p class="auth-switch">Already have access? <button type="button" class="link-button" id="show-login">Back to sign in</button></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="app-view" class="app-view hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <a href="#view=dashboard" class="brand-link"><span class="brand-mark">D</span><span class="brand-name"><b>docu</b>flow</span></a>
+        <button id="sidebar-close" class="icon-button sidebar-close" aria-label="Close navigation"><i data-lucide="x"></i></button>
+      </div>
+      <div class="workspace-switcher"><span class="workspace-avatar">DF</span><span><b>DocuFlow workspace</b><small>Local storage</small></span><i data-lucide="chevrons-up-down"></i></div>
+      <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+        <div class="nav-section-label">WORKSPACE</div>
+        <button class="nav-item" data-view="dashboard"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></button>
+        <button class="nav-item" data-view="documents"><i data-lucide="files"></i><span>All documents</span><span class="nav-count" id="nav-doc-count">0</span></button>
+        <button class="nav-item" data-view="upload"><i data-lucide="cloud-upload"></i><span>Upload documents</span></button>
+        <button class="nav-item admin-only" data-view="classification"><i data-lucide="tags"></i><span>Classification</span></button>
+        <button class="nav-item approver-only" data-view="approvals"><i data-lucide="stamp"></i><span>Approval workflow</span><span class="nav-count accent" id="nav-approval-count">0</span></button>
+        <button class="nav-item" data-view="versions"><i data-lucide="history"></i><span>Version history</span></button>
+        <div class="nav-section-label admin-only">ADMINISTRATION</div>
+        <button class="nav-item admin-only" data-view="users"><i data-lucide="users"></i><span>User management</span></button>
+        <button class="nav-item admin-only" data-view="access"><i data-lucide="key-round"></i><span>Access control</span></button>
+        <div class="nav-section-label">SYSTEM</div>
+        <button class="nav-item" data-view="settings"><i data-lucide="settings-2"></i><span>Settings</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="storage-status"><span class="status-dot"></span><span><b>Local mode</b><small>Data stays in this browser</small></span></div>
+        <button id="logout-button" class="logout-button"><i data-lucide="log-out"></i><span>Log out</span></button>
+      </div>
+    </aside>
+
+    <div class="mobile-overlay" id="mobile-overlay"></div>
+    <section class="content-shell">
+      <header class="topbar">
+        <div class="topbar-left"><button id="sidebar-toggle" class="icon-button mobile-menu" aria-label="Open navigation"><i data-lucide="menu"></i></button><div><span class="breadcrumb" id="breadcrumb">Workspace / Overview</span><h2 id="page-title">Dashboard</h2></div></div>
+        <div class="topbar-actions">
+          <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to night mode" title="Night mode"><i data-lucide="moon"></i></button>
+          <div class="global-search"><i data-lucide="search"></i><input id="global-search" type="search" placeholder="Search documents, IDs, people…"><kbd>⌘ K</kbd></div>
+          <div class="notification-wrap"><button class="icon-button notification-button" id="notification-button" aria-label="Notifications" aria-expanded="false" aria-controls="notification-panel"><i data-lucide="bell"></i><span class="notification-dot" id="notification-dot"></span><span class="notification-count hidden" id="notification-count">0</span></button><div class="notification-panel hidden" id="notification-panel" role="region" aria-label="Notifications"><div class="notification-panel-head"><div><b>Notifications</b><small>Updates that need your attention</small></div><button class="card-link" id="mark-notifications-read" type="button">Mark read</button></div><div id="notification-list"></div></div></div>
+          <div class="profile-wrap"><button class="profile-button" id="profile-button"><span class="avatar" id="top-avatar">DF</span><span class="profile-copy"><b id="top-user-name">Workspace user</b><small id="top-user-role">User</small></span><i data-lucide="chevron-down"></i></button><div class="profile-menu hidden" id="profile-menu"><button data-profile-action="profile"><i data-lucide="user-round"></i>My profile</button><button data-profile-action="settings"><i data-lucide="settings-2"></i>Settings</button><button data-profile-action="logout"><i data-lucide="log-out"></i>Log out</button></div></div>
+        </div>
+      </header>
+      <main id="page-content" class="page-content"></main>
+    </section>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modal-backdrop"><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-header"><div><span class="eyebrow" id="modal-eyebrow">DETAILS</span><h3 id="modal-title">Modal title</h3></div><button class="icon-button" id="modal-close" aria-label="Close modal"><i data-lucide="x"></i></button></div><div class="modal-body" id="modal-body"></div></div></div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
